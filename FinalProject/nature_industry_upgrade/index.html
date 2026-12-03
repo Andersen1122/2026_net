@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NATURE / INDUSTRY</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body class="stage-nature">
+  <main class="page">
+    <header class="intro">
+      <p class="eyebrow">AN INTERACTIVE ENVIRONMENT</p>
+      <h1>NATURE <span>/</span> INDUSTRY</h1>
+      <p id="description" class="description">A peaceful world of nature.</p>
+    </header>
+
+    <section class="scene" id="scene" aria-label="An illustrated landscape changing from nature into an industrial environment">
+      <div class="sky-glow"></div>
+      <div class="sun"></div>
+      <div class="moon"></div>
+      <div class="cloud cloud-one"></div>
+      <div class="cloud cloud-two"></div>
+      <div class="birds" aria-hidden="true"><span>⌁</span><span>⌁</span><span>⌁</span></div>
+
+      <div class="distant-hills"></div>
+      <div class="forest forest-back">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="forest forest-front">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="ground"></div>
+
+      <div class="factory factory-one">
+        <div class="factory-roof"></div><div class="windows"></div>
+        <div class="chimney chimney-one"><b class="smoke smoke-a"></b><b class="smoke smoke-b"></b><b class="smoke smoke-c"></b></div>
+      </div>
+      <div class="factory factory-two">
+        <div class="factory-roof"></div><div class="windows"></div>
+        <div class="chimney chimney-two"><b class="smoke smoke-a"></b><b class="smoke smoke-b"></b></div>
+      </div>
+      <div class="power-lines"><i></i><i></i><i></i></div>
+      <div class="haze"></div>
+
+      <div class="scene-caption" id="sceneCaption">A LIVING LANDSCAPE</div>
+      <div class="controls">
+        <button id="transformButton" type="button">BEGIN TRANSFORMATION</button>
+        <button id="resetButton" class="reset-button" type="button">RESET</button>
+      </div>
+      <div class="progress" aria-label="Transformation progress">
+        <span class="progress-step active"></span>
+        <span class="progress-step"></span>
+        <span class="progress-step"></span>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>01 — NATURE</span><span>02 — TRANSITION</span><span>03 — INDUSTRY</span>
+    </footer>
+  </main>
+</body>
+</html>

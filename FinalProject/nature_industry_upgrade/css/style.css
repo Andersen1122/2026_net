@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root { --ink: #24372b; --paper: #f1f2e9; --accent: #d86b42; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { min-height: 100vh; padding: 34px 5vw 28px; background: var(--paper); color: var(--ink); font-family: Manrope, Arial, sans-serif; transition: background 1.2s ease, color 1.2s ease; }
+.page { width: min(1120px, 100%); margin: 0 auto; }
+.intro { text-align: center; margin-bottom: 24px; }
+.eyebrow, .footer-note, .scene-caption { font-family: 'DM Mono', monospace; letter-spacing: .16em; font-size: 11px; }
+.eyebrow { margin-bottom: 10px; opacity: .65; }
+h1 { font-size: clamp(34px, 6vw, 62px); line-height: 1; letter-spacing: .055em; font-weight: 800; }
+h1 span { color: var(--accent); font-weight: 400; }
+.description { margin-top: 13px; font-size: 15px; opacity: .8; }
+.scene { height: min(64vw, 610px); min-height: 430px; position: relative; overflow: hidden; isolation: isolate; border-radius: 4px; background: linear-gradient(#8bc8e9 0%, #d7e8d1 67%, #9bbd83 100%); box-shadow: 0 18px 55px #23352b22; transition: background 1.4s ease, filter 1.4s ease; }
+.sky-glow { position:absolute; inset:0; background: radial-gradient(ellipse at 72% 24%, #fff7c966, transparent 29%); opacity:1; transition:opacity 1.2s; }
+.sun { position:absolute; width:clamp(65px, 10vw, 112px); aspect-ratio:1; border-radius:50%; top:12%; right:13%; background:#ffe18a; box-shadow:0 0 55px #ffe18a88; transition:all 1.3s; }
+.moon { position:absolute; width:70px; aspect-ratio:1; border-radius:50%; top:13%; right:14%; background:#d8d8cb; opacity:0; box-shadow:0 0 35px #e8e7d888; transition:opacity 1.2s; }
+.cloud { position:absolute; width:130px; height:28px; border-radius:30px; background:#ffffff80; top:25%; left:13%; filter:blur(1px); transition:opacity 1s, transform 1s; }
+.cloud:before,.cloud:after { content:''; position:absolute; bottom:5px; border-radius:50%; background:inherit; }
+.cloud:before { width:48px;height:48px;left:20px; }.cloud:after { width:38px;height:38px;left:58px; }
+.cloud-two { top:39%; left:58%; transform:scale(.7); opacity:.65; }
+.birds { position:absolute; top:21%; left:35%; color:#315c4b; font-size:28px; letter-spacing:16px; transition:opacity .8s, transform 1s; }
+.distant-hills { position:absolute; bottom:23%; left:-5%; width:110%; height:34%; background:#86ad83; clip-path:polygon(0 75%,15% 25%,27% 62%,43% 8%,59% 66%,74% 20%,100% 72%,100% 100%,0 100%); transition:background 1.2s; }
+.forest { position:absolute; bottom:15%; width:110%; display:flex; align-items:flex-end; justify-content:space-around; transition:opacity 1.4s, transform 1.4s; }
+.forest i { display:block; width:0; height:0; border-left:clamp(27px,4vw,54px) solid transparent; border-right:clamp(27px,4vw,54px) solid transparent; border-bottom:clamp(95px,18vw,210px) solid #376f49; position:relative; }
+.forest i:after { content:''; position:absolute; width:13px; height:48px; background:#76563c; left:-6px; top:calc(clamp(95px,18vw,210px) - 26px); }
+.forest-back { left:-4%; bottom:22%; opacity:.8; transform:scale(.82); }.forest-back i { border-bottom-color:#5b9163; }
+.forest-front { left:-2%; }.forest-front i:nth-child(even) { border-bottom-color:#285d3c; transform:scale(1.12); }
+.ground { position:absolute; bottom:0; height:23%; width:100%; background:linear-gradient(#719b5c,#416d46); transition:background 1.2s; }
+.factory { position:absolute; bottom:17%; background:#59636a; width:31%; height:26%; opacity:0; transform:translateY(35px); transition:opacity 1.3s, transform 1.3s; box-shadow:inset 0 12px #778087; }
+.factory-one { left:24%; }.factory-two { left:57%; width:25%; height:21%; background:#48545c; }
+.factory-roof { position:absolute; top:-19px; left:0; width:100%; height:20px; background:#737d82; clip-path:polygon(0 100%,10% 0,24% 100%,39% 0,53% 100%,69% 0,84% 100%,100% 0,100% 100%); }
+.windows { position:absolute; inset:28% 8% 15%; background:repeating-linear-gradient(90deg, transparent 0 23px, #e5bd73 24px 34px, transparent 35px 52px), repeating-linear-gradient(0deg, transparent 0 25px, #e5bd73 26px 32px, transparent 33px 49px); opacity:.7; }
+.chimney { position:absolute; width:34px; height:145px; background:linear-gradient(90deg,#465159,#788087 55%,#414b52); top:-145px; left:58%; }
+.chimney-two { height:105px; top:-105px; left:22%; width:27px; }
+.smoke { position:absolute; display:block; width:45px; height:38px; border-radius:50%; background:#d4d6d2a8; filter:blur(12px); left:-8px; top:-24px; opacity:0; animation:smokeRise 4s infinite ease-out; }
+.smoke-b { animation-delay:1.3s; transform:scale(1.2); }.smoke-c { animation-delay:2.6s; transform:scale(.8); }
+@keyframes smokeRise { 0% { opacity:0; transform:translate(0,20px) scale(.65); } 25% { opacity:.5; } 100% { opacity:0; transform:translate(28px,-100px) scale(2); } }
+.power-lines { position:absolute; right:5%; bottom:17%; width:12%; height:27%; opacity:0; transition:opacity 1s; border-top:2px solid #39454b; }
+.power-lines:before { content:''; position:absolute; right:15%; top:0; height:100%; border-left:4px solid #465158; }
+.power-lines i { position:absolute; top:20%; right:0; width:100%; border-top:1px solid #465158; transform:rotate(8deg); }
+.power-lines i:nth-child(2) { top:42%; transform:rotate(-7deg); }.power-lines i:nth-child(3) { top:64%; transform:rotate(5deg); }
+.haze { position:absolute; inset:0; background:linear-gradient(110deg,#41484b00,#6e777a55); opacity:0; transition:opacity 1.4s; pointer-events:none; }
+.scene-caption { position:absolute; top:25px; left:28px; color:#fff; text-shadow:0 1px 8px #0005; z-index:4; }
+.controls { position:absolute; z-index:6; bottom:34px; left:50%; transform:translateX(-50%); display:flex; gap:10px; width:max-content; max-width:95%; }
+button { border:1px solid #ffffff80; background:#f7f4e9; color:#263b2b; padding:13px 18px; font:600 11px 'DM Mono',monospace; letter-spacing:.08em; cursor:pointer; transition:background .25s, color .25s, transform .25s; }
+button:hover { transform:translateY(-2px); background:#fff; }.reset-button { background:#263b2bcc; color:#fff; border-color:#ffffff66; }
+.progress { position:absolute; z-index:5; bottom:13px; left:50%; transform:translateX(-50%); display:flex; gap:7px; }
+.progress-step { width:28px; height:3px; background:#ffffff70; transition:background .4s; }.progress-step.active { background:#fff; }
+.footer-note { display:flex; justify-content:space-between; margin-top:15px; opacity:.55; font-size:10px; }
+/* Stage two: the industrial environment begins to appear. */
+body.stage-transition { background:#d7d8cf; color:#303a39; }
+.stage-transition .scene { background:linear-gradient(#8b9ca0,#b4b4a3 65%,#777f6a); }
+.stage-transition .sun { background:#e7d9ae; box-shadow:0 0 38px #e7d9ae66; transform:scale(.85); }
+.stage-transition .forest { opacity:.52; transform:translateY(28px) scale(.95); }
+.stage-transition .factory { opacity:.78; transform:translateY(0); }
+.stage-transition .smoke { opacity:.7; }
+.stage-transition .birds { opacity:0; transform:translateY(-30px); }
+.stage-transition .distant-hills { background:#737f76; }
+.stage-transition .ground { background:linear-gradient(#727b68,#4e5b54); }
+.stage-transition .haze { opacity:.35; }
+.stage-transition .power-lines { opacity:.8; }
+/* Stage three: industry takes over the landscape. */
+body.stage-industry { background:#171d22; color:#edf0e9; }
+.stage-industry .scene { background:linear-gradient(#202b38,#50575a 68%,#414b43); filter:saturate(.75); }
+.stage-industry .sky-glow { opacity:0; }
+.stage-industry .sun { opacity:0; transform:scale(.5); }
+.stage-industry .moon { opacity:.9; }
+.stage-industry .cloud { opacity:.18; }
+.stage-industry .forest { opacity:.08; transform:translateY(75px) scale(.9); }
+.stage-industry .factory { opacity:1; transform:translateY(0); }
+.stage-industry .smoke { opacity:1; }
+.stage-industry .birds { opacity:0; }
+.stage-industry .distant-hills { background:#525b5b; }
+.stage-industry .ground { background:linear-gradient(#525b55,#303b3a); }
+.stage-industry .haze { opacity:.8; }
+.stage-industry .power-lines { opacity:1; }
+.stage-industry .controls button { background:#27343c; color:#fff; border-color:#89949a; }
+.stage-industry .controls button:hover { background:#3b4a52; }
+@media (max-width:650px) { body { padding:25px 4vw; }.scene { min-height:480px; height:68vh; }.forest { bottom:18%; }.factory { width:42%; left:12%; }.factory-two { left:58%; width:34%; }.controls { bottom:38px; flex-direction:column; width:75%; }.controls button { width:100%; }.scene-caption { top:17px; left:17px; }.footer-note { font-size:8px; letter-spacing:.05em; } }
